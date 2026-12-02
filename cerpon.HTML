@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="su">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061b4c">
+  <meta name="description" content="Matéri, catetan rangkuman, analisis, karya carpon, jeung drama dina basa Sunda.">
+  <title>Cerpon | Persona 3 Reload</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --blue: #39d9ff;
+      --navy: #061b4c;
+      --ink: #06112c;
+      --paper: #e5f6ff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: linear-gradient(145deg, #082963, #071638 58%, #03102d);
+      color: #fff;
+      font-family: "Nunito Sans", sans-serif;
+    }
+
+    a { color: inherit; }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: min(660px, 84svh);
+      align-items: end;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(1, 10, 38, .14), rgba(2, 14, 53, .42) 48%, rgba(3, 18, 54, .88)),
+        url("poto/p3rmenu.webp") center 43% / cover no-repeat,
+        #07358a;
+    }
+
+    .hero::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(2, 14, 45, .96), transparent 58%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .topbar {
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      left: 0;
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 22px clamp(20px, 6vw, 88px);
+      background: linear-gradient(180deg, rgba(1, 10, 34, .78), transparent);
+    }
+
+    .brand {
+      color: #e9fbff;
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .back-link {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 16px;
+      border: 1px solid rgba(146, 239, 255, .72);
+      background: rgba(3, 24, 73, .72);
+      color: white;
+      font-size: .9rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .2s ease, color .2s ease, transform .2s ease;
+    }
+
+    .back-link:hover, .back-link:focus-visible {
+      transform: translateX(-3px);
+      background: var(--blue);
+      color: var(--ink);
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      padding: 0 clamp(22px, 7vw, 92px) 68px;
+      animation: rise-in .8s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--blue);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      margin-bottom: 8px;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: clamp(5rem, 14vw, 10rem);
+      font-weight: 900;
+      letter-spacing: -.035em;
+      line-height: .8;
+      text-shadow: 0 8px 36px rgba(0, 0, 0, .48);
+    }
+
+    .hero-copy p {
+      margin: 20px 0 0;
+      color: #d3f5ff;
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      font-weight: 700;
+    }
+
+    .quick-nav {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(100, 226, 255, .22);
+      background: #041638;
+    }
+
+    .quick-nav a {
+      padding: 9px 13px;
+      border: 1px solid rgba(100, 226, 255, .24);
+      color: #dff8ff;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-decoration: none;
+      transition: border-color .2s ease, background .2s ease;
+    }
+
+    .quick-nav a:hover, .quick-nav a:focus-visible {
+      border-color: var(--blue);
+      background: rgba(57, 217, 255, .12);
+    }
+
+    main {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 70px 22px 92px;
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(27, 149, 227, .25), transparent 38rem),
+        linear-gradient(145deg, #082963, #071638 58%, #03102d);
+    }
+
+    main::before {
+      position: absolute;
+      z-index: -1;
+      top: 250px;
+      right: -210px;
+      width: 520px;
+      height: 520px;
+      border: 1px solid rgba(75, 215, 255, .14);
+      border-radius: 50%;
+      box-shadow: 0 0 0 36px rgba(75, 215, 255, .025), 0 0 0 80px rgba(75, 215, 255, .02);
+      content: "";
+    }
+
+    .content {
+      display: grid;
+      width: min(1060px, 100%);
+      gap: 72px;
+      margin: 0 auto;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 24px;
+      scroll-margin-top: 24px;
+    }
+
+    .section-number {
+      color: var(--blue);
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: clamp(2.4rem, 6vw, 4.1rem);
+      font-weight: 800;
+      letter-spacing: .015em;
+      line-height: .95;
+      text-transform: uppercase;
+    }
+
+    .panel {
+      padding: clamp(22px, 4vw, 40px);
+      border-left: 4px solid var(--blue);
+      background: linear-gradient(115deg, rgba(11, 64, 135, .88), rgba(5, 23, 62, .94));
+      box-shadow: 0 20px 55px rgba(0, 0, 0, .22);
+    }
+
+    .panel h3 {
+      margin-bottom: 12px;
+      color: var(--blue);
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 800;
+      line-height: .95;
+      text-transform: uppercase;
+    }
+
+    .panel p { margin: 0; color: var(--paper); font-size: 1rem; line-height: 1.8; }
+    .panel p + p { margin-top: 14px; }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .info-card {
+      padding: 23px;
+      border: 1px solid rgba(100, 226, 255, .3);
+      background: rgba(3, 15, 44, .66);
+    }
+
+    .info-card h3 {
+      margin-bottom: 10px;
+      color: var(--blue);
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.7rem;
+      text-transform: uppercase;
+    }
+
+    .info-card p { margin: 0; color: var(--paper); line-height: 1.75; }
+    .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .gallery + .panel, .panel + .gallery { margin-top: 22px; }
+
+    .photo-card {
+      overflow: hidden;
+      border: 1px solid rgba(100, 226, 255, .38);
+      background: rgba(3, 15, 44, .78);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, .22);
+      transition: transform .25s ease, border-color .25s ease;
+    }
+
+    .photo-card:hover { transform: translateY(-4px); border-color: var(--blue); }
+
+    .photo-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 4;
+      object-fit: contain;
+      background: #07142f;
+    }
+
+    .photo-card figcaption {
+      padding: 14px 16px 16px;
+      color: #dff8ff;
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      line-height: 1.5;
+    }
+
+    .script-card, .video-card {
+      overflow: hidden;
+      border: 1px solid rgba(100, 226, 255, .42);
+      background: #020b20;
+      box-shadow: 0 22px 58px rgba(0, 0, 0, .3);
+    }
+
+    .script-card { overflow: hidden; }
+    .script-intro { padding: clamp(22px, 4vw, 36px); }
+    .script-intro h3 { margin-bottom: 9px; color: var(--blue); font-family: "Barlow Condensed", sans-serif; font-size: 2rem; }
+    .script-intro p { margin-bottom: 18px; color: var(--paper); line-height: 1.7; }
+    .script-frame { height: min(82vh, 900px); min-height: 520px; background: #e8edf5; }
+    .script-frame iframe { display: block; width: 100%; height: 100%; border: 0; background: #e8edf5; }
+    .script-fallback { margin: 0; padding: 18px 22px 22px; color: var(--paper); font-size: .9rem; line-height: 1.6; }
+    .script-fallback a { color: var(--blue); font-weight: 800; text-underline-offset: 4px; }
+
+    .video-frame { position: relative; aspect-ratio: 16 / 9; background: #020817; }
+    .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video-caption { padding: 19px 22px 8px; color: #dff8ff; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .video-fallback { display: inline-block; margin: 0 22px 20px; color: var(--blue); font-size: .9rem; font-weight: 800; text-underline-offset: 4px; }
+
+    footer {
+      padding: 24px;
+      background: #020b20;
+      color: #93c8e2;
+      font-size: .8rem;
+      letter-spacing: .1em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 760px) {
+      .hero { min-height: 72svh; background-position: 34% center; }
+      .topbar { padding: 16px 18px; }
+      .brand { max-width: 135px; font-size: .68rem; }
+      .back-link { min-height: 40px; padding: 8px 11px; font-size: .78rem; }
+      .hero-copy { padding: 0 22px 52px; }
+      .quick-nav { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; }
+      .quick-nav a { flex: 0 0 auto; }
+      main { padding: 54px 18px 70px; }
+      .content { gap: 56px; }
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .card-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 460px) {
+      .gallery { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <nav class="topbar" aria-label="Navigasi kaca">
+      <span class="brand">Tugas Basa Sunda</span>
+      <a class="back-link" href="XI.html"><span aria-hidden="true">←</span> Balik ka ménu XI</a>
+    </nav>
+    <div class="hero-copy">
+      <span class="eyebrow">Persona 3 Reload · Pancén Kelas XI</span>
+      <h1>Cerpon</h1>
+      <p>Matéri, analisis carpon, jeung drama basa Sunda.</p>
+    </div>
+  </header>
+
+  <nav class="quick-nav" aria-label="Bagian carpon">
+    <a href="#materi">Matéri</a>
+    <a href="#rangkuman">Catetan Rangkuman</a>
+    <a href="#oknum">Analisis Oknum</a>
+    <a href="#mangle">Analisis Mangle</a>
+    <a href="#karya">Karya Pribadi</a>
+    <a href="#naskah">Naskah Drama</a>
+    <a href="#video">Video Drama</a>
+  </nav>
+
+  <main>
+    <div class="content">
+      <section aria-labelledby="materi">
+        <div class="section-heading" id="materi">
+          <span class="section-number">01</span>
+          <h2>Matéri Carpon</h2>
+        </div>
+        <div class="panel">
+          <h3>Naon ari carpon?</h3>
+          <p>
+            Carpon atawa carita pondok nyaéta karya sastra wangun prosa dina basa Sunda
+            anu nyaritakeun hiji kajadian utama. Caritana museur kana hiji konflik,
+            tokohna henteu loba, sarta bisa dibaca dina waktu anu singget.
+          </p>
+          <p>
+            Unsur intrinsik carpon di antarana téma, palaku jeung watekna, galur, latar,
+            puseur sawangan, sarta amanat. Struktur carita ngawengku abstrak, orientasi,
+            komplikasi, évaluasi, résolusi, jeung koda.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="rangkuman">
+        <div class="section-heading" id="rangkuman">
+          <span class="section-number">02</span>
+          <h2>Catetan Rangkuman</h2>
+        </div>
+        <div class="card-grid">
+          <article class="info-card">
+            <h3>Ciri-ciri carpon</h3>
+            <p>
+              Caritana pondok, museur kana hiji kajadian atawa konflik, palakuna henteu
+              loba, galurna écés, sarta biasana miboga amanat.
+            </p>
+          </article>
+          <article class="info-card">
+            <h3>Unsur jeung struktur</h3>
+            <p>
+              Unsurna nyaéta téma, palaku, watek, galur, latar, puseur sawangan, jeung
+              amanat. Runtuyan strukturna: abstrak, orientasi, komplikasi, évaluasi,
+              résolusi, tuluy koda.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="oknum">
+        <div class="section-heading" id="oknum">
+          <span class="section-number">03</span>
+          <h2>Analisis Carpon Oknum</h2>
+        </div>
+        <div class="panel">
+          <h3>Oknum · Karya Hadi AKS</h3>
+          <p>
+            Carpon ieu nyaritakeun Uhén jeung warga désa anu nyanghareupan kalakuan
+            sawenang-wenang ti aparat. Tina catetan analisis, téma utamana nyaéta
+            kateuadilan jeung kasangsaraan masarakat leutik alatan kakawasaan.
+          </p>
+          <p>
+            Galurna campuran, latarna di kamar tahanan, buruan imah, jeung kantor désa.
+            Carita ngagunakeun puseur sawangan jalma kahiji jamak (“kami”), sarta
+            ngingetan sangkan kakawasaan jeung aturan henteu dipaké pikeun nganiaya batur.
+          </p>
+        </div>
+        <div class="gallery" style="margin-top:22px">
+          <figure class="photo-card"><img src="poto/analisisoknum1.jpeg" alt="Catetan analisis unsur intrinsik carpon Oknum" loading="lazy"><figcaption>Catetan unsur intrinsik</figcaption></figure>
+          <figure class="photo-card"><img src="poto/analisisoknum2.jpeg" alt="Bagian carpon Oknum pikeun bahan analisis" loading="lazy"><figcaption>Bahan analisis carpon Oknum</figcaption></figure>
+          <figure class="photo-card"><img src="poto/analisisoknum3.jpeg" alt="Catetan analisis tokoh jeung galur carpon Oknum" loading="lazy"><figcaption>Analisis tokoh jeung galur</figcaption></figure>
+          <figure class="photo-card"><img src="poto/analisisoknum4.jpeg" alt="Téks carpon Oknum" loading="lazy"><figcaption>Téks carpon Oknum</figcaption></figure>
+          <figure class="photo-card"><img src="poto/analisisoknum5.jpeg" alt="Téks carpon Oknum bagian salajengna" loading="lazy"><figcaption>Téks carpon · bagian salajengna</figcaption></figure>
+          <figure class="photo-card"><img src="poto/analisisoknum6.jpeg" alt="Catetan analisis latar jeung amanat carpon Oknum" loading="lazy"><figcaption>Catetan analisis carpon</figcaption></figure>
+          <figure class="photo-card"><img src="poto/analisisoknum7.jpeg" alt="Catetan analisis carpon Oknum bagian panutup" loading="lazy"><figcaption>Catetan panutup analisis</figcaption></figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="mangle">
+        <div class="section-heading" id="mangle">
+          <span class="section-number">04</span>
+          <h2>Analisis Carpon Mangle</h2>
+        </div>
+        <div class="panel">
+          <h3>Ki Arnasim</h3>
+          <p>
+            Ieu bagian eusina catetan analisis carpon “Ki Arnasim” ti Mangle. Poto
+            catetan dipidangkeun sakumaha aslina pikeun némbongkeun unsur jeung
+            runtuyan carita anu dianalisis.
+          </p>
+        </div>
+        <div class="gallery" style="margin-top:22px">
+          <figure class="photo-card"><img src="poto/cerponmangle1.jpeg" alt="Catetan analisis carpon Mangle Ki Arnasim" loading="lazy"><figcaption>Analisis carpon Mangle · Ki Arnasim</figcaption></figure>
+          <figure class="photo-card"><img src="poto/cerponmangle2.jpeg" alt="Catetan analisis carpon Ki Arnasim bagian kadua" loading="lazy"><figcaption>Unsur jeung struktur carita</figcaption></figure>
+          <figure class="photo-card"><img src="poto/cerponmangle3.jpeg" alt="Catetan analisis carpon Ki Arnasim bagian panutup" loading="lazy"><figcaption>Catetan analisis · bagian panutup</figcaption></figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="karya">
+        <div class="section-heading" id="karya">
+          <span class="section-number">05</span>
+          <h2>Karya Carpon Pribadi</h2>
+        </div>
+        <div class="panel">
+          <h3>Edgerunner: Hiber ka Bulan</h3>
+          <p>
+            Ieu carpon nyaritakeun David jeung Lucy di Night City, dunya anu pinuh ku
+            téknologi jeung bahaya. Poto naskah carpon pribadi dipidangkeun di handap.
+          </p>
+        </div>
+        <div class="gallery" style="margin-top:22px">
+          <figure class="photo-card"><img src="poto/karyacerpon1.jpeg" alt="Naskah carpon pribadi Edgerunner Hiber ka Bulan bagian kahiji" loading="lazy"><figcaption>Hiber ka Bulan · Bagian kahiji</figcaption></figure>
+          <figure class="photo-card"><img src="poto/karyacerpon2.jpeg" alt="Naskah carpon pribadi Edgerunner Hiber ka Bulan bagian kadua" loading="lazy"><figcaption>Hiber ka Bulan · Bagian kadua</figcaption></figure>
+          <figure class="photo-card"><img src="poto/karyacerpon3.jpeg" alt="Naskah carpon pribadi Edgerunner Hiber ka Bulan bagian katilu" loading="lazy"><figcaption>Hiber ka Bulan · Bagian katilu</figcaption></figure>
+          <figure class="photo-card"><img src="poto/karyacerpon4.jpeg" alt="Naskah carpon pribadi Edgerunner Hiber ka Bulan bagian kaopat" loading="lazy"><figcaption>Hiber ka Bulan · Bagian kaopat</figcaption></figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="naskah">
+        <div class="section-heading" id="naskah">
+          <span class="section-number">06</span>
+          <h2>Naskah Drama Kelompok</h2>
+        </div>
+        <div class="script-card">
+          <div class="script-intro">
+            <h3>Naskah Drama Singkat</h3>
+            <p>
+              Eusi naskah drama kelompok dipidangkeun langsung di dieu. Gulung dina
+              dokumén pikeun maca sadaya kaca.
+            </p>
+          </div>
+          <div class="script-frame">
+            <iframe
+              src="poto/Naskah%20Drama%20Singkat%20(Durasi%20%2015%20Menit).pdf"
+              title="Eusi naskah drama kelompok"
+              loading="lazy">
+            </iframe>
+          </div>
+          <p class="script-fallback">
+            Upami naskah teu katingali dina ieu kaca,
+            <a href="poto/Naskah%20Drama%20Singkat%20(Durasi%20%2015%20Menit).pdf" target="_blank" rel="noopener noreferrer">buka naskahna di dieu</a>.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="video">
+        <div class="section-heading" id="video">
+          <span class="section-number">07</span>
+          <h2>Video Drama Kelompok</h2>
+        </div>
+        <div class="video-card">
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/Vio10v9ncBc"
+              title="Pidéo drama kelompok Basa Sunda"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-caption">Pintonan drama kelompok</div>
+          <a class="video-fallback" href="https://youtu.be/Vio10v9ncBc?si=1WZIN_cnW6nCu8Nf" target="_blank" rel="noopener noreferrer">
+            Lamun pidéo teu bisa diputer, buka di YouTube.
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>Tugas Basa Sunda · Persona 3 Reload</footer>
+</body>
+</html>

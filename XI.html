@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="su">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0764d5">
+  <meta name="description" content="Pilih pancén Basa Sunda: cerpon atawa biografi.">
+  <title>Menu Kelas XI — Basa Sunda</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap");
+
+    :root {
+      color-scheme: dark;
+      --blue: #078af0;
+      --cyan: #45e8ff;
+      --deep-blue: #0347c7;
+      --white: #f8fcff;
+      --menu-font: "Barlow Condensed", Impact, sans-serif;
+      --body-font: "DM Sans", Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { min-width: 320px; min-height: 100%; background: #043ca6; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      overflow: hidden;
+      background: #034cc5;
+      color: var(--white);
+      font-family: var(--body-font);
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    ::selection { background: var(--cyan); color: #04235c; }
+
+    .menu-screen {
+      position: relative;
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      grid-template-columns: minmax(0, 1fr) minmax(350px, 42%);
+      align-items: center;
+      isolation: isolate;
+      overflow: hidden;
+    }
+    .menu-screen::before,
+    .menu-screen::after {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      pointer-events: none;
+      content: "";
+    }
+    .menu-screen::before {
+      background:
+        linear-gradient(90deg, transparent 35%, #003fb524 57%, #003aa280 100%),
+        url("poto/p3rmenu.webp") 35% center / cover no-repeat;
+      transform: scale(1.035);
+      animation: background-arrive 1.15s cubic-bezier(.16, 1, .3, 1) both, background-drift 24s 1.15s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    .menu-screen::after {
+      background:
+        linear-gradient(90deg, transparent 40%, #0ba9ff12 70%, #164fff2e),
+        linear-gradient(0deg, #00389518, transparent 48%, #baf7ff12);
+      opacity: .8;
+      animation: blue-breathe 6s ease-in-out infinite alternate;
+    }
+    .menu-brand {
+      position: absolute;
+      top: clamp(24px, 5vh, 52px);
+      left: clamp(25px, 5vw, 72px);
+      display: grid;
+      gap: 5px;
+      animation: enter-left .75s .1s cubic-bezier(.16, 1, .3, 1) both;
+    }
+    .menu-brand span {
+      color: #dcf8ff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .27em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 12px #003069;
+    }
+    .menu-brand strong {
+      font: 700 15px var(--menu-font);
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 12px #003069;
+    }
+
+    .menu-panel {
+      grid-column: 2;
+      width: min(100%, 590px);
+      justify-self: center;
+      padding: 46px clamp(25px, 5vw, 76px) 50px 20px;
+      animation: enter-menu .9s .2s cubic-bezier(.16, 1, .3, 1) both;
+    }
+    .menu-caption {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin: 0 0 8px 13px;
+      color: #c9f8ff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 12px #003069;
+    }
+    .menu-caption::before {
+      width: 23px;
+      height: 2px;
+      background: var(--cyan);
+      box-shadow: 0 0 12px #53efff;
+      content: "";
+    }
+    .menu-title {
+      margin: 0 0 25px 8px;
+      font: 900 clamp(43px, 6vw, 76px)/.86 var(--menu-font);
+      letter-spacing: -.025em;
+      text-transform: uppercase;
+      text-shadow: 0 3px 0 #0643b0, 0 8px 23px #00215eb3;
+    }
+    .menu-options {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .menu-option {
+      position: relative;
+      display: flex;
+      min-height: 62px;
+      align-items: center;
+      gap: 15px;
+      padding: 8px 20px 8px 15px;
+      overflow: hidden;
+      border: 1px solid #d5faff30;
+      background: linear-gradient(100deg, #032d85b3, #0344b566 75%, #0886ef70);
+      clip-path: polygon(0 0, 98% 0, 100% 20%, 100% 100%, 2% 100%);
+      font: 700 clamp(22px, 3vw, 30px)/1 var(--menu-font);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 8px #003276;
+      transition: color .28s ease, transform .32s cubic-bezier(.2, .8, .2, 1), background .32s ease, filter .32s ease;
+      will-change: transform;
+    }
+    .menu-option::before {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg, #a5f8ffed, #e8fdff 74%, #81eaff);
+      clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+      transition: clip-path .32s cubic-bezier(.2, .8, .2, 1);
+      content: "";
+    }
+    .menu-option::after {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 4px;
+      background: var(--cyan);
+      box-shadow: 0 0 15px #8af8ff;
+      content: "";
+    }
+    .option-arrow, .option-label { position: relative; z-index: 1; }
+    .option-arrow {
+      display: inline-block;
+      width: 20px;
+      color: var(--cyan);
+      font: 700 19px var(--body-font);
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: color .25s ease, opacity .25s ease, transform .32s cubic-bezier(.2, .8, .2, 1);
+    }
+    .menu-option:hover,
+    .menu-option:focus-visible,
+    .menu-option.is-current {
+      color: #063e9f;
+      background: #e8fdff;
+      filter: drop-shadow(0 5px 12px #001c5a7a);
+      transform: translateX(10px) skewX(-5deg);
+      outline: none;
+    }
+    .menu-option:hover::before,
+    .menu-option:focus-visible::before,
+    .menu-option.is-current::before { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+    .menu-option:hover .option-arrow,
+    .menu-option:focus-visible .option-arrow,
+    .menu-option.is-current .option-arrow {
+      color: #0878d5;
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .menu-option:focus-visible { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #2aaefa; }
+    .menu-option.is-loading { pointer-events: none; }
+    .menu-option.is-loading .option-label { opacity: .7; }
+
+    .menu-hint {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 20px 0 0 14px;
+      color: #e1fbff;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .09em;
+      text-shadow: 0 2px 9px #003069;
+    }
+    .key-hint {
+      display: inline-grid;
+      min-width: 20px;
+      height: 20px;
+      place-items: center;
+      border: 1px solid #d6faff9c;
+      background: #063eac99;
+      color: #fff;
+      font: 700 11px var(--menu-font);
+    }
+    .back-link {
+      position: absolute;
+      bottom: clamp(23px, 4vh, 42px);
+      left: clamp(25px, 5vw, 72px);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #d7f8ff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px #003069;
+      transition: color .2s ease, transform .25s ease;
+    }
+    .back-link:hover { color: white; transform: translateX(-4px); }
+    .corner-label {
+      position: absolute;
+      right: 28px;
+      bottom: 24px;
+      color: #d0f7ff;
+      font: 600 11px var(--menu-font);
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      opacity: .76;
+    }
+    .screen-transition {
+      position: fixed;
+      z-index: 10;
+      inset: 0;
+      background: #ecfbff;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .35s ease;
+    }
+    body.is-leaving .screen-transition { opacity: 1; }
+
+    @keyframes enter-menu {
+      from { opacity: 0; transform: translate3d(38px, 0, 0) skewX(-4deg); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) skewX(0); }
+    }
+    @keyframes enter-left {
+      from { opacity: 0; transform: translate3d(-20px, 0, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes background-arrive {
+      from { opacity: .5; transform: scale(1.09); }
+      to { opacity: 1; transform: scale(1.035); }
+    }
+    @keyframes background-drift {
+      from { transform: scale(1.035) translate3d(0, 0, 0); }
+      to { transform: scale(1.07) translate3d(-.65%, .25%, 0); }
+    }
+    @keyframes blue-breathe {
+      from { opacity: .58; }
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 700px) {
+      body { overflow: auto; }
+      .menu-screen {
+        min-height: 100vh;
+        min-height: 100svh;
+        grid-template-columns: 1fr;
+        align-items: end;
+        padding: 190px 0 70px;
+      }
+      .menu-screen::before {
+        background:
+          linear-gradient(0deg, #00368cbf 0%, #003d9d7a 40%, #004fc62b 72%, #063a9b29 100%),
+          url("poto/p3rmenu.webp") 35% 36% / cover no-repeat;
+      }
+      .menu-brand { top: 22px; left: 22px; }
+      .menu-panel {
+        grid-column: 1;
+        width: min(100%, 480px);
+        justify-self: end;
+        padding: 15px 20px 0;
+      }
+      .menu-title { margin-bottom: 17px; font-size: clamp(48px, 12vw, 68px); }
+      .menu-option { min-height: 56px; font-size: 27px; }
+      .menu-hint { margin-top: 15px; }
+      .back-link { bottom: 22px; left: 22px; }
+      .corner-label { right: 18px; bottom: 24px; font-size: 9px; }
+    }
+    @media (max-width: 390px) {
+      .menu-screen { padding-bottom: 80px; }
+      .menu-panel { padding-right: 14px; padding-left: 14px; }
+      .menu-title { font-size: 47px; }
+      .menu-option { min-height: 53px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="menu-screen">
+    <div class="menu-brand" aria-label="Pancén Basa Sunda">
+      <span>Pause menu · Pancén</span>
+      <strong>Basa Sunda</strong>
+    </div>
+
+    <section class="menu-panel" aria-labelledby="menu-title">
+      <p class="menu-caption">Pilih pancén</p>
+      <h1 class="menu-title" id="menu-title">Menu utama</h1>
+      <nav aria-label="Pilih pancén Basa Sunda">
+        <ul class="menu-options">
+          <li>
+            <a class="menu-option is-current" href="cerpon.HTML">
+              <span class="option-arrow" aria-hidden="true">▶</span>
+              <span class="option-label">Cerpon</span>
+            </a>
+          </li>
+          <li>
+            <a class="menu-option" href="BIOGRAFI.HTML">
+              <span class="option-arrow" aria-hidden="true">▶</span>
+              <span class="option-label">Biografi</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <p class="menu-hint"><span class="key-hint">↑</span><span class="key-hint">↓</span> Pilih <span class="key-hint">Enter</span> Buka</p>
+    </section>
+
+    <a class="back-link" href="index.html"><span aria-hidden="true">←</span> Balik ka kaca utama</a>
+    <span class="corner-label" aria-hidden="true">S.E.E.S. · 2009</span>
+  </main>
+  <div class="screen-transition" aria-hidden="true"></div>
+  <script>
+    const options = [...document.querySelectorAll(".menu-option")];
+
+    function selectOption(index) {
+      options.forEach((option, optionIndex) => {
+        option.classList.toggle("is-current", optionIndex === index);
+      });
+    }
+
+    options.forEach((option, index) => {
+      option.addEventListener("mouseenter", () => selectOption(index));
+      option.addEventListener("focus", () => selectOption(index));
+      option.addEventListener("click", (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        option.classList.add("is-loading");
+        document.body.classList.add("is-leaving");
+        window.setTimeout(() => {
+          window.location.assign(option.href);
+        }, 330);
+      });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      event.preventDefault();
+      const currentIndex = Math.max(0, options.indexOf(document.activeElement));
+      const direction = event.key === "ArrowDown" ? 1 : -1;
+      const nextIndex = (currentIndex + direction + options.length) % options.length;
+      selectOption(nextIndex);
+      options[nextIndex].focus();
+    });
+  </script>
+</body>
+</html>
